@@ -1,6 +1,6 @@
 import { HydratedDocument, Model } from "mongoose";
 import { Account, IAccount } from "../../../domain/entities/account/account.entity";
-import { IAccountRepository } from "../../../domain/interfaces/repositories/account.repository";
+import { IAccountData, IAccountRepository } from "../../../domain/interfaces/repositories/account.repository";
 import { AccountModel } from "../schemas/account.schema";
 import { InjectModel } from "@nestjs/mongoose";
 
@@ -12,9 +12,9 @@ export class AccountRepository implements IAccountRepository {
         private readonly accountModel: Model<TAccountDocument>,
     ) { }
 
-    async upsert(igUserId: string): Promise<Account> {
-        const account = await this.accountModel.findByIdAndUpdate(igUserId, { igUserId }, { upsert: true });
-        return this.mapToEntity(account);
+    async upsert(account: IAccountData): Promise<Account> {
+        const createdAccount = await this.accountModel.findByIdAndUpdate(account.igUserId, account, { upsert: true });
+        return this.mapToEntity(createdAccount);
     }
 
     private mapToEntity(data: TAccountDocument | null): Account | null {
