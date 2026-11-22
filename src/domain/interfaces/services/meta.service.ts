@@ -1,8 +1,23 @@
-import { Account } from "../../entities/account/account.entity";
+export interface IMetaUser {
+    id: string;
+    name: string;
+}
 
-export interface IMetaGateway{
+export interface IMetaInstagramAccount {
+    id: string;
+    username: string;
+}
+
+export interface IMetaPage {
+    id: string;
+    name: string;
+    access_token: string;
+    instagram_business_account?: IMetaInstagramAccount;
+}
+
+export interface IMetaGateway {
     getLongLifeToken(shortLivedToken: string): Promise<string>;
-    getUser(longLifeToken: string): Promise<Account>; //TODO Validate return type
-    listPagesWithInstagram(longLifeToken: string): Promise<Account[]>; //TODO Validate type
-    signToPage(pageId: string): Promise<void>;
+    getUser(longLifeToken: string): Promise<IMetaUser>;
+    listPagesWithInstagram(longLifeToken: string): Promise<IMetaPage[]>;
+    signToPage(page: IMetaPage): Promise<void>;
 }

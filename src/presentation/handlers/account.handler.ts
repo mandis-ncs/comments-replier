@@ -9,7 +9,7 @@ export class AccountController {
         private readonly connectAccountUseCase: IConnectAccountUseCase,
     ) { }
 
-
+    //TODO Add to require at least an api key
     @Post('connect')
     async connectAccount(
         @Body()
