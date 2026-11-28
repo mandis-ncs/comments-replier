@@ -6,7 +6,10 @@ export interface IAccount extends IBaseEntity {
   fbPageId: string;
   igUserId: string;
   igUsername: string;
+  /** Page access token, used for every call made on behalf of the account. */
   accessToken: string;
+  /** Long-lived user token, only used to renew the page access token. */
+  userAccessToken: string;
   tokenExpiresAt: Date;
 }
 
@@ -17,6 +20,7 @@ export class Account extends BaseEntity<IAccount> implements IAccount {
   private readonly _igUserId: string;
   private readonly _igUsername: string;
   private readonly _accessToken: string;
+  private readonly _userAccessToken: string;
   private readonly _tokenExpiresAt: Date;
 
   constructor(props: IAccount) {
@@ -27,6 +31,7 @@ export class Account extends BaseEntity<IAccount> implements IAccount {
     this._igUserId = props.igUserId;
     this._igUsername = props.igUsername;
     this._accessToken = props.accessToken;
+    this._userAccessToken = props.userAccessToken;
     this._tokenExpiresAt = props.tokenExpiresAt;
   }
 
@@ -54,6 +59,10 @@ export class Account extends BaseEntity<IAccount> implements IAccount {
     return this._accessToken;
   }
 
+  get userAccessToken(): string {
+    return this._userAccessToken;
+  }
+
   get tokenExpiresAt(): Date {
     return this._tokenExpiresAt;
   }
@@ -67,6 +76,7 @@ export class Account extends BaseEntity<IAccount> implements IAccount {
       igUserId: this._igUserId,
       igUsername: this._igUsername,
       accessToken: this._accessToken,
+      userAccessToken: this._userAccessToken,
       tokenExpiresAt: this._tokenExpiresAt,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,

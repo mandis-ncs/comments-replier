@@ -1,3 +1,8 @@
+export interface IMetaToken {
+    accessToken: string;
+    expiresInSeconds?: number | undefined;
+}
+
 export interface IMetaUser {
     id: string;
     name: string;
@@ -15,9 +20,29 @@ export interface IMetaPage {
     instagram_business_account?: IMetaInstagramAccount;
 }
 
+export interface IMetaMedia {
+    id: string;
+    caption?: string;
+    media_type?: string;
+    media_url?: string;
+    thumbnail_url?: string;
+    permalink?: string;
+    timestamp?: string;
+}
+
+export interface IPrivateReplyParams {
+    pageId: string;
+    pageAccessToken: string;
+    commentId: string;
+    message: string;
+}
+
 export interface IMetaGateway {
-    getLongLifeToken(shortLivedToken: string): Promise<string>;
-    getUser(longLifeToken: string): Promise<IMetaUser>;
-    listPagesWithInstagram(longLifeToken: string): Promise<IMetaPage[]>;
-    signToPage(page: IMetaPage): Promise<void>;
+    getLongLivedToken(token: string): Promise<IMetaToken>;
+    getUser(accessToken: string): Promise<IMetaUser>;
+    listPagesWithInstagram(accessToken: string): Promise<IMetaPage[]>;
+    subscribeToPage(page: IMetaPage): Promise<void>;
+    listMedia(igUserId: string, accessToken: string): Promise<IMetaMedia[]>;
+    replyToComment(commentId: string, message: string, accessToken: string): Promise<void>;
+    sendPrivateReply(params: IPrivateReplyParams): Promise<void>;
 }

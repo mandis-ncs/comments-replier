@@ -1,5 +1,10 @@
 import { BaseEntity, type IBaseEntity } from '../shared/base.entity';
 
+export const ANY_KEYWORD = '*';
+
+const escapeRegExp = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export interface IRule extends IBaseEntity {
   igUserId: string;
   /** When absent, the rule applies to all media of the account. */
@@ -51,6 +56,33 @@ export class Rule extends BaseEntity<IRule> implements IRule {
 
   get isActive(): boolean {
     return this._isActive;
+  }
+
+  /** Higher values win when several rules match the same comment. */
+  get specificity(): number {
+    const mediaWeight = this._mediaId ? 2 : 0;
+    const keywordWeight = this._keyword === ANY_KEYWORD ? 0 : 1;
+
+    return mediaWeight + keywordWeight;
+  }
+
+  /** Case-insensitive, whole-word match of the keyword against the comment. */
+  matches(text: string, mediaId?: string): boolean {
+    if (!this._isActive) return false;
+    if (this._mediaId && this._mediaId !== mediaId) return false;
+    if (this._keyword === ANY_KEYWORD) return true;
+
+    const keyword = escapeRegExp(this._keyword.trim());
+    const wordCharacter = '[\\p{L}\\p{N}_]';
+    const pattern = new RegExp(`(?<!${wordCharacter})${keyword}(?!${wordCharacter})`, 'iu');
+
+    return pattern.test(text);
+  }
+
+  pickReply(): string {
+    const index = Math.floor(Math.random() * this._replyTemplates.length);
+
+    return this._replyTemplates[index]!;
   }
 
   toObject(): IRule {

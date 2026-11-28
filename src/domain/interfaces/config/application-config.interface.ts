@@ -11,6 +11,7 @@ export interface IMetaConfig {
   appId: string;
   appSecret: string;
   graphUrl: string;
+  pageSubscribedFields: string;
   webhookVerifyToken: string;
 }
 

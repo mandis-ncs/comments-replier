@@ -27,6 +27,9 @@ export class AccountModel implements Omit<IAccount, 'id' | 'createdAt' | 'update
   accessToken: string;
 
   @Prop({ required: true })
+  userAccessToken: string;
+
+  @Prop({ required: true })
   tokenExpiresAt: Date;
 }
 
