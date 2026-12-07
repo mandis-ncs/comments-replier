@@ -10,6 +10,9 @@
     "module": "nodenext",
     "target": "esnext",
     "types": ["node"],
+    // Vercel compiles through a temporary tsconfig that extends this one. Without an
+    // explicit typeRoots, "types" is resolved from that temp folder and @types/node is not found.
+    "typeRoots": ["./node_modules/@types"],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
